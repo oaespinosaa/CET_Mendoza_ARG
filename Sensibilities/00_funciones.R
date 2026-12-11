@@ -14,7 +14,7 @@ suppressPackageStartupMessages({
 
 FILE_DATOS <- 'Data/Regression data.xlsx'
 DIR_RES    <- 'Resultados_R1'
-dir.create(DIR_RES, showWarnings = FALSE)
+# dir.create(DIR_RES, showWarnings = FALSE)
 NIVEL      <- 0.90   # confidence level used in Table 2
 
 # ---------------------------------------------------------------------
