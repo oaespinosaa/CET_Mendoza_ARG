@@ -184,7 +184,7 @@ for (i in seq_len(nrow(reg_posibles))) {
   F_yll = tryCatch(extract_iv_fstat(modelo_yll)$f_stat,error=function(e) NULL)
   vif_yll = tryCatch(extract_iv_fstat(modelo_yll)$vif_max,error=function(e) NULL)
   pval_yll = tryCatch(extract_iv_fstat(modelo_yll)$pval,error=function(e) NULL)
-  std_yll = tryCatch(extract_iv_fstat(modelo_yll)$std_error,error=function(e) NULL)
+  std_yll = sqrt(diag(vcovHC(modelo_yll, type = "HC1")))['lag_lgs_pc']
   
   formula_qaly <- as.formula(
     paste0(
@@ -205,7 +205,7 @@ for (i in seq_len(nrow(reg_posibles))) {
   F_qaly = tryCatch(extract_iv_fstat(modelo_qaly)$f_stat,error=function(e) NULL)
   vif_qaly = tryCatch(extract_iv_fstat(modelo_qaly)$vif_max,error=function(e) NULL)
   pval_qaly = tryCatch(extract_iv_fstat(modelo_qaly)$pval,error=function(e) NULL)
-  std_qaly = tryCatch(extract_iv_fstat(modelo_qaly)$std_error,error=function(e) NULL)
+  std_qaly = sqrt(diag(vcovHC(modelo_qaly, type = "HC1")))['lag_lgs_pc']
   
   UCE_yll  <- Mgs_pc / (beta_yll  * -MYLL_pc)
   UCE_qaly <- Mgs_pc / (beta_qaly * -MQALY_pc)
